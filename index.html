@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Dashboard Overview</h2>
+<div class="row text-center mb-4 mt-3">
+    <div class="col-md-3"><div class="card p-3 bg-primary text-white"><h5>Total Records</h5><h3>{{ total_crimes }}</h3></div></div>
+    <div class="col-md-3"><div class="card p-3 bg-warning text-dark"><h5>Most Common Crime</h5><h3>{{ top_crime_type }}</h3></div></div>
+    <div class="col-md-3"><div class="card p-3 bg-success text-white"><h5>Arrest Rate</h5><h3>{{ arrest_rate }}%</h3></div></div>
+    <div class="col-md-3"><div class="card p-3 bg-info text-white"><h5>States Covered</h5><h3>{{ active_states }}</h3></div></div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card p-2 text-center">
+            {% if plot_type_url %}
+                <img src="data:image/png;base64,{{ plot_type_url }}" class="img-fluid">
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-2 text-center">
+            {% if plot_state_url %}
+                <img src="data:image/png;base64,{{ plot_state_url }}" class="img-fluid">
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-2 text-center">
+            {% if plot_year_url %}
+                <img src="data:image/png;base64,{{ plot_year_url }}" class="img-fluid">
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
